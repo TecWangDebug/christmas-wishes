@@ -16,7 +16,7 @@ header div{font:italic 4.7cqw/1.35 "Snell Roundhand","Apple Chancery",Georgia,se
 header div:before,header div:after{content:"";display:inline-block;width:10cqw;height:1px;background:linear-gradient(90deg,transparent,#ecc079);vertical-align:middle;margin:0 2cqw}
 header div:after{transform:rotate(180deg)}
 button{cursor:pointer;color:inherit;font:inherit;border:none}
-.tag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:linear-gradient(115deg,#fff8df,#ffe9bf);box-shadow:0 .7cqw 1cqw #00150fa6,inset 0 0 0 .45cqw #fff1d2,inset 0 0 0 .66cqw #cb995d;border-radius:1.8cqw;padding:1.15cqw 1.1cqw 1.25cqw;color:#233f36;transition:scale .18s;line-height:1.23}
+.tag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:linear-gradient(115deg,#fff8df,#ffe9bf);box-shadow:0 .7cqw 1cqw #00150fa6,inset 0 0 0 .45cqw #fff1d2,inset 0 0 0 .66cqw #cb995d;border-radius:1.8cqw;padding:1.05cqw 1.1cqw 1.12cqw;color:#233f36;transition:scale .18s;line-height:1.17}
 .tag:before{content:"";position:absolute;left:50%;bottom:calc(100% - .8cqw);height:3.6cqw;width:1px;background:#eca949;box-shadow:1px 0 #ffeaab}
 .tag:after{content:"";position:absolute;top:-.45cqw;left:50%;transform:translateX(-50%);width:1.4cqw;height:1.4cqw;border-radius:50%;background:#922a23;box-shadow:0 0 0 .33cqw #e4b46a}
 b{display:block;color:#a52a28;font-size:3.13cqw;font-weight:650;margin-bottom:.35cqw}
@@ -102,7 +102,10 @@ const wishes=[
 ['博哥','赢钱💰'],
 ['鱼姐','好好吃饭好好睡觉'],
 ['瓜哥','早点上岸'],
-['大师','我们好好的']
+['大师','我们好好的'],
+['🍉','希望明年马甲线更明显，状态越来越好'],
+['🪷 婷婷','工作顺利，明年比今年更幸福，远离烦恼，做个快乐的人儿❤️'],
+['🍓桃气泡泡🍑⁵分甜','好运常在～']
 ]
 const blessings=[
 '愿你读到这里时，正好有件小事让你笑。等到明年这时候，攒下的笑声够你回味好久好久。',
@@ -127,24 +130,28 @@ const blessings=[
 '愿博哥手气旺，钱包鼓，赢来的第一笔钱刚好够给自己添件惦记了很久的礼物。',
 '愿你三餐都有热乎的饭菜，夜里一沾枕头就睡得香。明早醒来，阳光刚好晒到被角。',
 '愿你早日等到盼了很久的好消息。到时候，记得来群里喊一声「我上岸啦！」，我们都等着给你庆祝。',
-'愿我们忙起来也记得互相惦记，闲下来就约一顿饭。往后的每一年，都能笑着说一句「我们好好的」。'
+'愿我们忙起来也记得互相惦记，闲下来就约一顿饭。往后的每一年，都能笑着说一句「我们好好的」。',
+'愿明年的你照镜子时，能看见更清晰的马甲线，也能看见自己神采奕奕的笑脸。练得尽兴，歇得踏实！',
+'愿你上班时事事顺手，下班后把烦恼留在门外。和喜欢的人散散步，聊着聊着就笑出声，明年这样的日子再多一点。',
+'愿你的日子像一杯桃气泡泡，甜度刚好五分，好运却有十分。每冒出一个小泡泡，就有一件好事发生！'
 ]
 // Each slot specifies its center, available width and tilt.
 const rows=[
-[174,[[220,190,-2]]],
-[255,[[154,117,-2],[284,121,2]]],
-[335,[[148,136,2],[298,138,-2]]],
-[415,[[150,190,-2],[315,119,2]]],
-[495,[[120,137,2],[295,190,-2]]],
-[575,[[98,110,-2],[220,115,2],[342,110,-2]]],
-[655,[[90,116,2],[220,118,-2],[350,116,2]]],
-[735,[[64,96,-2],[168,96,2],[272,96,-2],[376,96,2]]],
-[815,[[61,96,2],[167,96,-2],[273,96,2],[379,96,-2]]]
+[170,[[220,206,-1]]],
+[243,[[151,119,-1],[297,157,1]]],
+[316,[[133,206,1],[315,136,-1]]],
+[389,[[144,206,-1],[319,119,1]]],
+[462,[[115,137,1],[298,206,-1]]],
+[535,[[98,110,-1],[220,115,1],[342,110,-1]]],
+[608,[[90,116,1],[220,118,-1],[350,116,1]]],
+[681,[[83,121,-1],[220,125,1],[357,121,-1]]],
+[754,[[64,96,1],[168,96,-1],[272,96,1],[376,96,-1]]],
+[827,[[61,96,-1],[167,96,1],[273,96,-1],[379,96,1]]]
 ]
 const slots=rows.flatMap(([y,row])=>row.map(([x,w,r])=>({x,y,w,r})))
 // Place the longest wishes first, randomly choosing among all fitting slots.
 const cards=wishes.map(([name,msg],i)=>({name,msg,id:i+1,note:blessings[i],
- min:({2:96,8:96,9:96,10:96,19:96,20:96,22:96,23:96,3:96,5:96,6:96,7:96,21:96,11:190,18:190,15:136,1:117,12:117,14:117,16:117}[i+1]||110)}))
+ min:({2:96,8:96,9:96,10:96,19:96,20:96,22:96,23:96,3:96,5:96,6:96,7:96,21:96,4:96,13:96,17:96,26:145,25:206,24:161,11:190,18:190,15:136,1:117,12:117,14:117,16:117}[i+1]||110)}))
 for(const card of cards.sort((a,b)=>b.min-a.min)){
  const options=slots.filter(s=>!s.card && s.w>=card.min)
  options[Math.floor(Math.random()*options.length)].card=card
@@ -217,9 +224,9 @@ gift(165,880,46,34,'#bd3035','#ffcf69',-.08);gift(260,878,42,38,'#e7aa43','#b929
 c.fillStyle='#29554c';c.font='bold 13px "Songti SC",serif';c.textAlign='center';c.fillText('✦　愿 新 年 胜 旧 年　✦',220,940)
 for(const [pos,{x,y,w,r,card:{name,msg,id,note}}] of slots.entries()){
 let el=document.createElement('button')
-el.className='tag'+([0,2,3,6,7,10,14,16,18,19,21].includes(pos)?' red':'')
+el.className='tag'+([0,2,3,6,7,10,12,14,16,18,20,23,25].includes(pos)?' red':'')
 el.style.cssText='left:'+x/4.4+'%;top:'+y/9.5+'%;width:'+w/4.4+'%;--r:'+r+'deg'
-let lines={19:'2027暴富\n搞钱',1:'新年愿望要此刻、\n来年、都幸福',15:'希望十二能健康长大\n我也平安 幸福',11:'家人朋友平安健康，\n喜乐无虞。愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
+let lines={25:'工作顺利，明年比今年更幸福，\n远离烦恼，做个快乐的人儿❤️',24:'希望明年马甲线更明显，\n状态越来越好',19:'2027暴富\n搞钱',1:'新年愿望要此刻、\n来年、都幸福',15:'希望十二能健康长大\n我也平安 幸福',11:'家人朋友平安健康，\n喜乐无虞。愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
 el.innerHTML='<b>'+name+'</b><span>'+(lines[id]||msg)+'</span>'
 el.onclick=e=>openCard(e,()=>{d.querySelector('b').textContent=name;d.querySelector('span').textContent=msg;d.querySelector('p').textContent=note;d.showModal()})
 stage.append(el)

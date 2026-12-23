@@ -7,16 +7,16 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse,#124147,#041722 80%);display:grid;place-items:center;min-height:100svh;color:#fff4d5;font-family:"PingFang SC","Microsoft Yahei",sans-serif}
-main{width:min(100%,max(440px,46.32svh),590px);container-type:inline-size}
-article{position:relative;overflow:hidden;aspect-ratio:440/950;background:radial-gradient(ellipse at 50% 40%,#237063,#0c4045 49%,#061d2a 84%);isolation:isolate}
+main{width:min(100%,max(440px,51.76svh),590px);container-type:inline-size}
+article{position:relative;overflow:hidden;aspect-ratio:440/850;background:radial-gradient(ellipse at 50% 40%,#237063,#0c4045 49%,#061d2a 84%);isolation:isolate}
 canvas,#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-header{text-align:center;position:absolute;top:3.2cqw;width:100%}
+header{text-align:center;position:absolute;top:1.75cqw;width:100%}
 h1{font:700 7.6cqw/1.26 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:1.55cqw;margin:0;padding-left:1.55cqw;text-shadow:0 0 16px #fbb85066}
 header div{font:italic 4.7cqw/1.35 "Snell Roundhand","Apple Chancery",Georgia,serif;color:#ffda90;letter-spacing:.35cqw}
 header div:before,header div:after{content:"";display:inline-block;width:10cqw;height:1px;background:linear-gradient(90deg,transparent,#ecc079);vertical-align:middle;margin:0 2cqw}
 header div:after{transform:rotate(180deg)}
 button{cursor:pointer;color:inherit;font:inherit;border:none}
-.tag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:linear-gradient(115deg,#fff8df,#ffe9bf);box-shadow:0 .7cqw 1cqw #00150fa6,inset 0 0 0 .45cqw #fff1d2,inset 0 0 0 .66cqw #cb995d;border-radius:1.8cqw;padding:1.35cqw 1.3cqw 1.6cqw;color:#233f36;transition:scale .18s;line-height:1.3}
+.tag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:linear-gradient(115deg,#fff8df,#ffe9bf);box-shadow:0 .7cqw 1cqw #00150fa6,inset 0 0 0 .45cqw #fff1d2,inset 0 0 0 .66cqw #cb995d;border-radius:1.8cqw;padding:1.15cqw 1.1cqw 1.25cqw;color:#233f36;transition:scale .18s;line-height:1.23}
 .tag:before{content:"";position:absolute;left:50%;bottom:calc(100% - .8cqw);height:3.6cqw;width:1px;background:#eca949;box-shadow:1px 0 #ffeaab}
 .tag:after{content:"";position:absolute;top:-.45cqw;left:50%;transform:translateX(-50%);width:1.4cqw;height:1.4cqw;border-radius:50%;background:#922a23;box-shadow:0 0 0 .33cqw #e4b46a}
 b{display:block;color:#a52a28;font-size:3.13cqw;font-weight:650;margin-bottom:.35cqw}
@@ -59,7 +59,10 @@ const wishes=[
 ['🦄 小晓','希望十二能健康长大 我也平安 幸福'],
 ['🥑 悦宝','希望我暴富暴美，家人平安'],
 ['🎄 妮','万事顺意，开心幸福'],
-['🪷 阳阳','希望我和我的婷婷宝宝能一直身体健康，快快乐乐。']
+['🪷 阳阳','希望我和我的婷婷宝宝能一直身体健康，快快乐乐。'],
+['🍷 灰灰','2027暴富 搞钱'],
+['博哥','赢钱💰'],
+['鱼姐','好好吃饭好好睡觉']
 ]
 const blessings=[
 '愿你读到这里时，正好有件小事让你笑。等到明年这时候，攒下的笑声够你回味好久好久。',
@@ -79,19 +82,31 @@ const blessings=[
 '愿十二健健康康地长大。也愿小晓常有自己的好时光，安心睡个好觉，醒来就有好消息。',
 '愿余额和美貌一起涨，全家人都健健康康。过年拍全家福，你在镜头里笑得最甜。',
 '愿你想办的事一路绿灯，想见的人刚好有空，连临时起意的小计划都能尽兴而归。',
-'愿你和婷婷有好多好多年，一起散步、抢最后一口好吃的，老了还会牵着手笑到走不动。'
+'愿你和婷婷有好多好多年，一起散步、抢最后一口好吃的，老了还会牵着手笑到走不动。',
+'愿你 2027 年谈下大单，收款提示响个不停。年底举杯时，笑着说一句，明年还得换个更大的存钱罐！',
+'愿博哥手气旺，钱包鼓，赢来的第一笔钱刚好够给自己添件惦记了很久的礼物。',
+'愿你三餐都有热乎的饭菜，夜里一沾枕头就睡得香。明早醒来，阳光刚好晒到被角。'
 ]
+// Each slot specifies its center, available width and tilt.
 const rows=[
-[169,[[1,220,157,-3]]],
-[251,[[11,220,222,2]]],
-[329,[[2,161,96,-4],[3,281,131,3]]],
-[402,[[4,157,152,2],[5,304,119,-4]]],
-[476,[[6,146,128,-3],[7,291,137,3]]],
-[558,[[14,135,145,3],[15,302,161,-2]]],
-[657,[[18,130,195,-2],[16,314,147,4]]],
-[744,[[8,92,103,-4],[9,220,113,2],[10,348,99,-3]]],
-[823,[[12,83,115,3],[13,215,124,-3],[17,354,132,3]]]
+[174,[[220,190,-2]]],
+[255,[[154,117,-2],[284,121,2]]],
+[335,[[148,136,2],[298,138,-2]]],
+[415,[[150,190,-2],[315,119,2]]],
+[495,[[120,137,2],[295,190,-2]]],
+[575,[[98,110,-2],[220,115,2],[342,110,-2]]],
+[655,[[90,116,2],[220,118,-2],[350,116,2]]],
+[735,[[83,121,-2],[220,125,2],[357,121,-2]]],
+[815,[[77,127,2],[220,130,-2],[363,127,2]]]
 ]
+const slots=rows.flatMap(([y,row])=>row.map(([x,w,r])=>({x,y,w,r})))
+// Place the longest wishes first, randomly choosing among all fitting slots.
+const cards=wishes.map(([name,msg],i)=>({name,msg,id:i+1,note:blessings[i],
+ min:({11:190,18:190,15:136,1:117,12:117,14:117,16:117}[i+1]||110)}))
+for(const card of cards.sort((a,b)=>b.min-a.min)){
+ const options=slots.filter(s=>!s.card && s.w>=card.min)
+ options[Math.floor(Math.random()*options.length)].card=card
+}
 const stage=document.querySelector('article'),d=document.querySelector('dialog'),canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
 canvas.width=1320;canvas.height=2850;c.scale(3,3)
 let seed=1337
@@ -155,13 +170,13 @@ c.save();c.translate(x,y);c.rotate(angle);c.fillStyle=col;c.fillRect(-w/2,0,w,h)
 c.strokeStyle=ribbon;c.lineWidth=3;c.stroke(new Path2D('M0 0C-25 -1 -12 -20 0 0C22 -2 12 -20 0 0'));c.restore()}
 gift(165,880,46,34,'#bd3035','#ffcf69',-.08);gift(260,878,42,38,'#e7aa43','#b9292b',.09);gift(293,893,36,24,'#1d7764','#ffdd8f',-.08);gift(204,895,33,23,'#f3cc83','#ba3132',.05)
 c.fillStyle='#29554c';c.font='bold 13px "Songti SC",serif';c.textAlign='center';c.fillText('✦　愿 新 年 胜 旧 年　✦',220,940)
-for(let [y,items] of rows)for(let [id,x,w,r] of items){
-let [name,msg]=wishes[id-1],el=document.createElement('button')
-el.className='tag'+([1,3,6,15,18,10,12].includes(id)?' red':'')
+for(const [pos,{x,y,w,r,card:{name,msg,id,note}}] of slots.entries()){
+let el=document.createElement('button')
+el.className='tag'+([0,2,3,6,7,10,14,15,20].includes(pos)?' red':'')
 el.style.cssText='left:'+x/4.4+'%;top:'+y/9.5+'%;width:'+w/4.4+'%;--r:'+r+'deg'
-let lines={11:'家人朋友平安健康，喜乐无虞。\n愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
+let lines={1:'新年愿望要此刻、\n来年、都幸福',15:'希望十二能健康长大\n我也平安 幸福',11:'家人朋友平安健康，\n喜乐无虞。愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
 el.innerHTML='<b>'+name+'</b><span>'+(lines[id]||msg)+'</span>'
-el.onclick=()=>{d.querySelector('b').textContent=name;d.querySelector('span').textContent=msg;d.querySelector('p').textContent=blessings[id-1];d.showModal()}
+el.onclick=()=>{d.querySelector('b').textContent=name;d.querySelector('span').textContent=msg;d.querySelector('p').textContent=note;d.showModal()}
 stage.append(el)
 }
 d.onclick=e=>{if(e.target===d)d.close()}

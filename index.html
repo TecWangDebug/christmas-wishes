@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061f2a">
+<title>圣诞心愿树 · Merry Christmas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse,#124147,#041722 80%);display:grid;place-items:center;min-height:100svh;color:#fff4d5;font-family:"PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(100%,max(440px,46.32svh),590px);container-type:inline-size}
+article{position:relative;overflow:hidden;aspect-ratio:440/950;background:radial-gradient(ellipse at 50% 40%,#237063,#0c4045 49%,#061d2a 84%);isolation:isolate}
+canvas,#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{text-align:center;position:absolute;top:3.2cqw;width:100%}
+h1{font:700 7.6cqw/1.26 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:1.55cqw;margin:0;padding-left:1.55cqw;text-shadow:0 0 16px #fbb85066}
+header div{font:italic 4.7cqw/1.35 "Snell Roundhand","Apple Chancery",Georgia,serif;color:#ffda90;letter-spacing:.35cqw}
+header div:before,header div:after{content:"";display:inline-block;width:10cqw;height:1px;background:linear-gradient(90deg,transparent,#ecc079);vertical-align:middle;margin:0 2cqw}
+header div:after{transform:rotate(180deg)}
+button{cursor:pointer;color:inherit;font:inherit;border:none}
+.tag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:linear-gradient(115deg,#fff8df,#ffe9bf);box-shadow:0 .7cqw 1cqw #00150fa6,inset 0 0 0 .45cqw #fff1d2,inset 0 0 0 .66cqw #cb995d;border-radius:1.8cqw;padding:1.35cqw 1.3cqw 1.6cqw;color:#233f36;transition:scale .18s;line-height:1.3}
+.tag:before{content:"";position:absolute;left:50%;bottom:calc(100% - .8cqw);height:3.6cqw;width:1px;background:#eca949;box-shadow:1px 0 #ffeaab}
+.tag:after{content:"";position:absolute;top:-.45cqw;left:50%;transform:translateX(-50%);width:1.4cqw;height:1.4cqw;border-radius:50%;background:#922a23;box-shadow:0 0 0 .33cqw #e4b46a}
+b{display:block;color:#a52a28;font-size:3.13cqw;font-weight:650;margin-bottom:.35cqw}
+span{display:block;font-size:3.01cqw;font-weight:500;text-wrap:balance;white-space:pre-line}
+.tag.red{background:linear-gradient(125deg,#bd3934,#942027);color:#fff7de;box-shadow:0 .7cqw 1cqw #00150fa6,inset 0 0 0 .45cqw #9a2929,inset 0 0 0 .66cqw #e9af69}
+.red b{color:#ffdc94}
+.tag:focus-visible{outline:2px solid gold}
+@media(hover:hover){.tag:hover{scale:1.045;z-index:3}}
+#snow i{position:absolute;border-radius:50%;background:white;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-5cqw)}to{transform:translate(10cqw,223cqw)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+dialog{width:min(83vw,370px);text-align:center;border:1px solid #e3b46e;border-radius:18px;background:#fff2d6;color:#164136;padding:38px 23px 30px;box-shadow:inset 0 0 0 5px #fff2d6,inset 0 0 0 6px #d5ab71}
+dialog::backdrop{background:#00131ccb;backdrop-filter:blur(4px)}
+dialog b{font-size:21px}dialog span{font:600 22px/1.7 "Songti SC",serif;margin:20px auto}
+dialog button{background:#a62e2d;border-radius:50px;padding:8px 26px;color:#fff5e0}
+</style>
+<main><article><canvas></canvas><div id="snow"></div>
+<header><div>Merry Christmas</div><h1>圣诞心愿树</h1></header>
+</article></main>
+<dialog><b></b><span></span><form method="dialog"><button>回到树下</button></form></dialog>
+<script>
+const wishes=[
+['久久','新年愿望要此刻、来年、都幸福'],
+['🧊 X.','体脂稳定12'],
+['🍋 c','要一个大波浪姐姐'],
+['大门','跟京C-99一样的愿望'],
+['♓ Ethan','想要有一次横财'],
+['🐺 菠菜','年终奖比去年高'],
+['😼 甜菜','去想去的好多地方'],
+['☁️ MINI','比今年更好'],
+['🫧 卡布达','工作顺利'],
+['🦋 十七','当局长'],
+['🥰 🐟','家人朋友平安健康，喜乐无虞。愿新年胜旧年'],
+['🫘 红豆布丁','比今年开心'],
+['😼 Astra星','Claude 别封我号'],
+['🫘 焦糖肥鱼','希望红豆宝宝每一年都开心'],
+['🦄 小晓','希望十二能健康长大 我也平安 幸福'],
+['🥑 悦宝','希望我暴富暴美，家人平安'],
+['🎄 妮','万事顺意，开心幸福'],
+['🪷 阳阳（婷婷专属）','希望我和我的婷婷宝宝能一直身体健康，快快乐乐。']
+]
+const rows=[
+[169,[[1,220,157,-3]]],
+[251,[[11,220,222,2]]],
+[329,[[2,161,96,-4],[3,281,131,3]]],
+[402,[[4,157,152,2],[5,304,119,-4]]],
+[476,[[6,146,128,-3],[7,291,137,3]]],
+[558,[[14,135,145,3],[15,302,161,-2]]],
+[657,[[18,130,195,-2],[16,314,147,4]]],
+[744,[[8,92,103,-4],[9,220,113,2],[10,348,99,-3]]],
+[823,[[12,83,115,3],[13,215,124,-3],[17,354,132,3]]]
+]
+const stage=document.querySelector('article'),d=document.querySelector('dialog'),canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
+canvas.width=1320;canvas.height=2850;c.scale(3,3)
+let seed=1337
+const rand=()=> (seed=seed*16807%2147483647)/2147483647
+function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function line(x,y,a,b,w,col){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()}
+function path(p,col){c.fillStyle=col;c.fill(new Path2D(p))}
+function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(x,y,r,g)}
+function star(x,y,r,n=4){c.save();c.translate(x,y);glow(0,0,r*2.6,'#ffb22ccc')
+for(let i=0;i<2*n;i++){let a=Math.PI/n;c.rotate(a);let s=i%2?r:r*(n==4?.23:.49),t=i%2?r*(n==4?.23:.49):r;path('M0 0L0 '+(-s)+'L'+(-Math.sin(a)*t)+' '+(-Math.cos(a)*t)+'Z',i%2?'#ffcd61':'#fff4bd')}c.restore()}
+for(let i=0;i<1100;i++)dot(rand()*440,rand()*940,rand()*1.25,'rgba(239,254,255,'+rand()*.77+')')
+for(let [x,y,r] of [[43,58,8],[387,84,6],[103,134,5],[333,178,9],[39,251,5],[74,316,10],[405,369,8],[19,480,8],[365,257,4]])star(x,y,r)
+for(let i=0;i<48;i++){
+let x=rand()*440,h=110+rand()*380
+for(let j=0;j<12;j++){let y=912-h+j*h/14,w=(j+2)*h/105;path('M'+x+' '+y+'l'+w+' '+h*.21+'q'+(-w)+' 12 '+(-2*w)+' 0Z',i<26?'#155058':'#092e38')}
+}
+path('M0 826 Q88 867 230 862 T440 839 V950H0Z','#8eb7bc')
+path('M0 871 Q110 842 239 890 T440 862 V950H0Z','#d4e5e3')
+path('M0 921 Q230 879 440 910 V950H0Z','#f1f3eb')
+c.fillStyle='#653527';c.fillRect(197,778,46,124)
+c.lineCap='round'
+function twig(x,y,a,len,color){
+let dx=Math.cos(a),dy=Math.sin(a)
+line(x,y,x+dx*len,y+dy*len,2,color)
+for(let j=0;j<30;j++){let t=rand()*len,b=a+(rand()>.5?1:-1)*(.25+rand()*.91),s=(.4+rand())*(14-t/len*7)
+line(x+t*dx,y+t*dy,x+t*dx+Math.cos(b)*s,y+t*dy+Math.sin(b)*s,rand()*1.5+.45,color)}
+}
+for(let k=10;k>=0;k--){
+let y=107+k*70,w=49+k*15
+for(let side of [-1,1]){
+for(let j=0;j<85;j++){
+let t=rand(),x=220+side*t*w,v=y+t*51+rand()*36
+let a=1.57-side*(.25+rand()*.96)
+twig(x,v,a,20+rand()*26,['#032e29','#04513a','#076047','#0a7151','#01392d','#13815b'][Math.floor(rand()*6)])
+}
+}}
+for(let i=0;i<220;i++){
+let y=140+rand()*736,x=220+(rand()*2-1)*(y-60)*.245
+dot(x,y,rand()*2.2,'#ffdb85')
+}
+for(let [y,w] of [[190,52],[272,87],[350,111],[425,128],[499,148],[589,166],[688,183],[767,198],[851,210]]){
+let last
+for(let j=0;j<=w*2;j++){let x=j-w,v=y+13*Math.cos(x/w*4.4)
+if(last)line(219+x,last,220+x,v,1.3,'#da9f48')
+last=v
+if(j%18==0){glow(220+x,v,15,'#ffab17');dot(220+x,v,2.4,'#fff6b8')}
+}}
+for(let [x,y,r] of [[179,139,7],[289,194,10],[142,204,8],[105,285,9],[325,288,7],[80,352,10],[368,359,9],[64,444,8],[379,451,11],[38,520,11],[401,512,7],[215,517,8],[414,609,10],[26,605,8],[242,700,7],[25,718,10],[415,774,9],[148,784,7],[282,869,10],[42,869,8]]){
+let side=x<220?-1:1
+if(y>150 && y<730 && Math.abs(x-220)>45){
+for(let j=0;j<20;j++){
+let t=j/20
+twig(x-side*(18+66*t),y-37-35*t,1.57-side*(.65+rand()*.65),21+rand()*13,['#034734','#0c7150','#09543b'][j%3])
+}}
+line(x,y-23,x,y,1,'#ffcf64');line(x-2,y-r,x+2,y-r,4,'#ffd57d')
+let g=c.createRadialGradient(x-r*.35,y-r*.5,0,x,y,r);['#ffceb2','#ff5441','#c51a20','#690f1a'].forEach((col,i)=>g.addColorStop(i/3,col));dot(x,y,r,g);dot(x-r*.38,y-r*.47,r*.17,'#fff5cd')
+}
+star(220,108,27,5)
+function gift(x,y,w,h,col,ribbon,angle){
+c.save();c.translate(x,y);c.rotate(angle);c.fillStyle=col;c.fillRect(-w/2,0,w,h);c.fillStyle='#0002';c.fillRect(-w/2,4,w,6);c.fillStyle=col;c.fillRect(-w/2-2,0,w+4,7);c.fillStyle=ribbon;c.fillRect(-4,0,8,h)
+c.strokeStyle=ribbon;c.lineWidth=3;c.stroke(new Path2D('M0 0C-25 -1 -12 -20 0 0C22 -2 12 -20 0 0'));c.restore()}
+gift(165,880,46,34,'#bd3035','#ffcf69',-.08);gift(260,878,42,38,'#e7aa43','#b9292b',.09);gift(293,893,36,24,'#1d7764','#ffdd8f',-.08);gift(204,895,33,23,'#f3cc83','#ba3132',.05)
+c.fillStyle='#29554c';c.font='bold 13px "Songti SC",serif';c.textAlign='center';c.fillText('✦　愿 新 年 胜 旧 年　✦',220,940)
+for(let [y,items] of rows)for(let [id,x,w,r] of items){
+let [name,msg]=wishes[id-1],el=document.createElement('button')
+el.className='tag'+([1,3,6,15,18,10,12].includes(id)?' red':'')
+el.style.cssText='left:'+x/4.4+'%;top:'+y/9.5+'%;width:'+w/4.4+'%;--r:'+r+'deg'
+let lines={11:'家人朋友平安健康，喜乐无虞。\n愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
+el.innerHTML='<b>'+name+'</b><span>'+(lines[id]||msg)+'</span>'
+el.onclick=()=>{d.querySelector('b').textContent=name;d.querySelector('span').textContent=msg;d.showModal()}
+stage.append(el)
+}
+d.onclick=e=>{if(e.target===d)d.close()}
+for(let j=0;j<68;j++){let f=document.createElement('i');f.style.cssText='left:'+(rand()*110-10)+'%;width:'+(rand()*1+.25)+'cqw;aspect-ratio:1;opacity:'+(.3+rand()*.6)+';animation-duration:'+(8+rand()*18)+'s;animation-delay:-'+rand()*26+'s';document.querySelector('#snow').append(f)}
+</script></html>

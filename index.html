@@ -63,7 +63,8 @@ const wishes=[
 ['🍷 灰灰','2027暴富 搞钱'],
 ['博哥','赢钱💰'],
 ['鱼姐','好好吃饭好好睡觉'],
-['瓜哥','早点上岸']
+['瓜哥','早点上岸'],
+['大师','我们好好的']
 ]
 const blessings=[
 '愿你读到这里时，正好有件小事让你笑。等到明年这时候，攒下的笑声够你回味好久好久。',
@@ -87,7 +88,8 @@ const blessings=[
 '愿你 2027 年谈下大单，收款提示响个不停。年底举杯时，笑着说一句，明年还得换个更大的存钱罐！',
 '愿博哥手气旺，钱包鼓，赢来的第一笔钱刚好够给自己添件惦记了很久的礼物。',
 '愿你三餐都有热乎的饭菜，夜里一沾枕头就睡得香。明早醒来，阳光刚好晒到被角。',
-'愿你早日等到盼了很久的好消息。到时候，记得来群里喊一声「我上岸啦！」，我们都等着给你庆祝。'
+'愿你早日等到盼了很久的好消息。到时候，记得来群里喊一声「我上岸啦！」，我们都等着给你庆祝。',
+'愿我们忙起来也记得互相惦记，闲下来就约一顿饭。往后的每一年，都能笑着说一句「我们好好的」。'
 ]
 // Each slot specifies its center, available width and tilt.
 const rows=[
@@ -98,13 +100,13 @@ const rows=[
 [495,[[120,137,2],[295,190,-2]]],
 [575,[[98,110,-2],[220,115,2],[342,110,-2]]],
 [655,[[90,116,2],[220,118,-2],[350,116,2]]],
-[735,[[83,121,-2],[220,125,2],[357,121,-2]]],
+[735,[[64,96,-2],[168,96,2],[272,96,-2],[376,96,2]]],
 [815,[[61,96,2],[167,96,-2],[273,96,2],[379,96,-2]]]
 ]
 const slots=rows.flatMap(([y,row])=>row.map(([x,w,r])=>({x,y,w,r})))
 // Place the longest wishes first, randomly choosing among all fitting slots.
 const cards=wishes.map(([name,msg],i)=>({name,msg,id:i+1,note:blessings[i],
- min:({2:96,8:96,9:96,10:96,19:96,20:96,22:96,11:190,18:190,15:136,1:117,12:117,14:117,16:117}[i+1]||110)}))
+ min:({2:96,8:96,9:96,10:96,19:96,20:96,22:96,23:96,3:96,5:96,6:96,7:96,21:96,11:190,18:190,15:136,1:117,12:117,14:117,16:117}[i+1]||110)}))
 for(const card of cards.sort((a,b)=>b.min-a.min)){
  const options=slots.filter(s=>!s.card && s.w>=card.min)
  options[Math.floor(Math.random()*options.length)].card=card
@@ -174,9 +176,9 @@ gift(165,880,46,34,'#bd3035','#ffcf69',-.08);gift(260,878,42,38,'#e7aa43','#b929
 c.fillStyle='#29554c';c.font='bold 13px "Songti SC",serif';c.textAlign='center';c.fillText('✦　愿 新 年 胜 旧 年　✦',220,940)
 for(const [pos,{x,y,w,r,card:{name,msg,id,note}}] of slots.entries()){
 let el=document.createElement('button')
-el.className='tag'+([0,2,3,6,7,10,14,15,18,20].includes(pos)?' red':'')
+el.className='tag'+([0,2,3,6,7,10,14,16,18,19,21].includes(pos)?' red':'')
 el.style.cssText='left:'+x/4.4+'%;top:'+y/9.5+'%;width:'+w/4.4+'%;--r:'+r+'deg'
-let lines={1:'新年愿望要此刻、\n来年、都幸福',15:'希望十二能健康长大\n我也平安 幸福',11:'家人朋友平安健康，\n喜乐无虞。愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
+let lines={19:'2027暴富\n搞钱',1:'新年愿望要此刻、\n来年、都幸福',15:'希望十二能健康长大\n我也平安 幸福',11:'家人朋友平安健康，\n喜乐无虞。愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
 el.innerHTML='<b>'+name+'</b><span>'+(lines[id]||msg)+'</span>'
 el.onclick=()=>{d.querySelector('b').textContent=name;d.querySelector('span').textContent=msg;d.querySelector('p').textContent=note;d.showModal()}
 stage.append(el)

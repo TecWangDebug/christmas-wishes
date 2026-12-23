@@ -212,7 +212,20 @@ function sticker(symbol){
  const ctx=icon.getContext('2d'),g=out.getContext('2d')
  ctx.font='142px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'
  ctx.textAlign='center';ctx.textBaseline='middle'
- ctx.fillText(symbol,96,98)
+ if(symbol==='sunflower-seed'){
+  ctx.save();ctx.translate(96,96);ctx.rotate(.47)
+  const shell=new Path2D('M0 -89 C-11 -78 -40 -4 -41 37 C-42 102 39 105 41 38 C42 1 11 -78 0 -89Z')
+  const shade=ctx.createLinearGradient(-42,0,42,0)
+  ;['#100f15','#3b3940','#615e60','#29272b','#111015','#484345'].forEach((col,i)=>shade.addColorStop(i/5,col))
+  ctx.fillStyle=shade;ctx.fill(shell);ctx.clip(shell)
+  for(const side of [1,-1]){
+   ctx.save();ctx.scale(side,1)
+   ctx.fillStyle='#efe0c4';ctx.fill(new Path2D('M1 -88 Q27 -17 29 32 Q31 74 9 88 Q41 79 37 31 Q32 -26 1 -88'))
+   ctx.fillStyle='#afa599';ctx.fill(new Path2D('M0 -86 Q15 -10 12 32 Q11 73 4 86 Q24 49 15 -7Z'))
+   ctx.restore()
+  }
+  ctx.restore()
+ }else ctx.fillText(symbol,96,98)
  const pix=ctx.getImageData(0,0,192,192).data
  let l=192,r=0,t=192,b=0
  for(let i=0;i<192*192;i++){
@@ -242,7 +255,7 @@ function bow(x,y,s){
  }
  dot(0,0,3.8,'#ffb641');dot(-1,-1,1.4,'#fff0aa');c.restore()
 }
-const seasonal={久久:'🔔',大门:'🎁',博哥:'🎅',鱼姐:'🐠',瓜哥:'🍈',大师:'⛄'}
+const seasonal={久久:'🔔',大门:'🎁',博哥:'🎅',鱼姐:'🐠',瓜哥:'sunflower-seed',大师:'⛄'}
 const people=wishes.map(([name,msg],id)=>({name,msg,id,note:blessings[id]}))
 for(let n=people.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[people[j],people[n]]=[people[n],people[j]]}
 const rings=[[3,47,251],[4,84,357],[6,117,463],[7,148,570],[8,179,677]]

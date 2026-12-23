@@ -139,7 +139,8 @@ const wishes=[
 ['🍉','希望明年马甲线更明显，状态越来越好'],
 ['🪷 婷婷','工作顺利，明年比今年更幸福，远离烦恼，做个快乐的人儿❤️'],
 ['🍓桃气泡泡🍑⁵分甜','好运常在～'],
-['🩺Banana','祝你我一如既往']
+['🩺Banana','祝你我一如既往'],
+['🤿大叔','天天开心']
 ]
 const blessings=[
 '愿你读到这里时，正好有件小事让你笑。等到明年这时候，攒下的笑声够你回味好久好久。',
@@ -168,7 +169,8 @@ const blessings=[
 '愿明年的你照镜子时，能看见更清晰的马甲线，也能看见自己神采奕奕的笑脸。练得尽兴，歇得踏实！',
 '愿你上班时事事顺手，下班后把烦恼留在门外。和喜欢的人散散步，聊着聊着就笑出声，明年这样的日子再多一点。',
 '愿你的日子像一杯桃气泡泡，甜度刚好五分，好运却有十分。每冒出一个小泡泡，就有一件好事发生！',
-'愿我们依旧有说不完的话，也有安静相伴的自在。哪怕隔了好久再见，一开口还是熟悉的笑声。'
+'愿我们依旧有说不完的话，也有安静相伴的自在。哪怕隔了好久再见，一开口还是熟悉的笑声。',
+'愿你每天都有一件值得笑出声的小事，潜到水下能遇见漂亮的鱼，回到岸上有人听你讲今天的奇遇。'
 ]
 // Each slot specifies its center, available width and tilt.
 const stage=document.querySelector('article'),d=document.querySelector('dialog'),canvas=document.querySelector('canvas');let c=canvas.getContext('2d')
@@ -243,7 +245,7 @@ function bow(x,y,s){
 const seasonal={久久:'🔔',大门:'🎁',博哥:'🎅',鱼姐:'🐠',瓜哥:'🍈',大师:'⛄'}
 const people=wishes.map(([name,msg],id)=>({name,msg,id,note:blessings[id]}))
 for(let n=people.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[people[j],people[n]]=[people[n],people[j]]}
-const rings=[[3,47,251],[4,84,357],[5,116,463],[7,148,570],[8,179,677]]
+const rings=[[3,47,251],[4,84,357],[6,117,463],[7,148,570],[8,179,677]]
 const objects=[]
 let index=0
 for(const [row,[count,r,y]] of rings.entries()){
@@ -261,7 +263,7 @@ for(const [row,[count,r,y]] of rings.entries()){
   else if(['焦糖肥鱼','红豆布丁','Banana','Astra星'].includes(text))el.classList.add('wide')
   el.append(label)
   el.setAttribute('aria-label',person.name+'的心愿')
-  const item={...person,el,r,y,a:(j+(row%2?.5:0))*tau/count,row}
+  const item={...person,el,r,y,sway:0,rate:0,a:(j+(row%2?.5:0))*tau/count,row}
   objects.push(item)
   el.onclick=e=>openCard(e,()=>reveal(item))
   $('#treeSpace').append(el)
@@ -391,13 +393,36 @@ function renderTree(t){
    c.drawImage(textures[5],-4,-13,Math.abs(x-220)+27,32)
    c.restore()
   }
-  o.el.style.translate=((x-39.6)/4.4)+'cqw '+((y-39.6*scale)/4.4)+'cqw'
-  o.el.style.transformOrigin='50% 0'
-  o.el.style.transform='scale('+scale+') rotate('+(reduced?0:Math.sin(t*.0016+o.a)*2)+'deg)'
+  o.el.style.translate=((x-39.6)/4.4)+'cqw '+((y-39.6*scale+20.24*(1-scale))/4.4)+'cqw'
+  o.el.style.transformOrigin='50% -4.6cqw'
+  o.el.style.transform='scale('+scale+') rotate('+(reduced?0:Math.sin(t*.0016+o.a)*1.3+o.sway)+'deg)'
   o.el.style.opacity=q
   o.el.style.pointerEvents=q>.52?'auto':'none'
   o.el.tabIndex=q>.52?0:-1
  }
+}
+// Tangential acceleration drives a damped pendulum at each cord.
+let travel=0,omega=0
+function swing(dt){
+ const speed=reduced?0:clamp(travel/dt,-6,6)
+ travel=0
+ const step=(speed-omega)*(1-Math.exp(-dt*23))
+ omega+=step
+ let moving=Math.abs(omega)>.01
+ for(const o of objects){
+  const reach=o.r/179,phase=angle+o.a
+  const projected=Math.cos(phase)
+  const target=reach*(omega*2.7*projected-.39*omega*omega*Math.sin(phase))
+  o.rate+=step*reach*39*projected
+  const freq=10.4+.9*Math.sin(o.id*3.1)
+  for(let n=0;n<4;n++){
+   o.rate+=((target-o.sway)*freq*freq-5.8*o.rate)*dt/4
+   o.sway=clamp(o.sway+o.rate*dt/4,-24,24)
+   if(Math.abs(o.sway)>=24)o.rate*=.35
+  }
+  if(Math.abs(o.rate)+Math.abs(o.sway)>.04)moving=true
+ }
+ return moving
 }
 function tick(t){
  requestAnimationFrame(tick)
@@ -410,9 +435,10 @@ function tick(t){
   if(k===1){const chosen=seek.item;seek=null;renderTree(t);reveal(chosen);return}
  }else if(!drag&&t>hold){
   if(turning)angle+=dt*.118
-  angle+=velocity*dt;velocity*=Math.exp(-dt*3.4)
+  travel+=velocity*dt;angle+=velocity*dt;velocity*=Math.exp(-dt*3.4)
  }
- if(!drag&&!seek&&!turning&&Math.abs(velocity)<.001&&!dirty)return
+ const moving=swing(dt)
+ if(!moving&&!drag&&!seek&&!turning&&Math.abs(velocity)<.001&&!dirty)return
  renderTree(reduced?0:t);dirty=false
 }
 let dirty=true
@@ -549,7 +575,7 @@ stage.onpointermove=e=>{
  if(!drag.moved&&dist(p,a[0])>9){drag.moved=true;stage.setPointerCapture(e.pointerId)}
  if(!drag.moved)return
  const prev=a[a.length-2],dx=p.x-prev.x
- angle+=dx*.009;velocity=clamp(dx*.009*1000/Math.max(12,p.time-prev.time),-2.6,2.6)
+ travel+=dx*.009;angle+=dx*.009;velocity=clamp(dx*.009*1000/Math.max(12,p.time-prev.time),-2.6,2.6)
  dirty=true
  if(!reduced)burst(p.x,p.y,'trail')
  const recent=a.filter(q=>p.time-q.time<1300)

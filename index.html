@@ -32,11 +32,14 @@ dialog{width:min(83vw,370px);text-align:center;border:1px solid #e3b46e;border-r
 dialog::backdrop{background:#00131ccb;backdrop-filter:blur(4px)}
 dialog b{font-size:21px}dialog span{font:600 22px/1.7 "Songti SC",serif;margin:20px auto}
 dialog button{background:#a62e2d;border-radius:50px;padding:8px 26px;color:#fff5e0}
+dialog section{margin:0 0 24px;color:#76432e;font-size:16px;line-height:1.75;text-wrap:pretty}
+dialog small{display:block;color:#a52a28;letter-spacing:3px;margin:0 0 9px}
+dialog p{margin:0}
 </style>
 <main><article><canvas></canvas><div id="snow"></div>
 <header><div>Merry Christmas</div><h1>圣诞心愿树</h1></header>
 </article></main>
-<dialog><b></b><span></span><form method="dialog"><button>回到树下</button></form></dialog>
+<dialog><b></b><span></span><section><small>✦ 圣诞寄语 ✦</small><p></p></section><form method="dialog"><button>回到树下</button></form></dialog>
 <script>
 const wishes=[
 ['久久','新年愿望要此刻、来年、都幸福'],
@@ -57,6 +60,26 @@ const wishes=[
 ['🥑 悦宝','希望我暴富暴美，家人平安'],
 ['🎄 妮','万事顺意，开心幸福'],
 ['🪷 阳阳','希望我和我的婷婷宝宝能一直身体健康，快快乐乐。']
+]
+const blessings=[
+'愿你读到这里时，正好有件小事让你笑。等到明年这时候，攒下的笑声够你回味好久好久。',
+'愿你练得痛快，吃得尽兴，体脂稳稳的，喜欢的衣服也一直穿得好看。',
+'愿那位大波浪姐姐刚好也喜欢你。你还在想怎么开口，她已经问你周末有没有空了。',
+'给你和 c 一人安排一场心动，主角各有各的迷人，喜糖记得发两份！',
+'愿新年有笔意外进账，清空购物车以后，还够请全群喝一轮奶茶！',
+'愿你收到年终奖时，第一反应是把去年的到账短信翻出来，第二反应是笑出声。',
+'愿你收藏夹里的地名，一个个变成相册里的风景。第一站，就去惦记最久的地方吧。',
+'愿你明年翻到今天的照片，能笑着对那时的自己说，嘿，咱们真的越过越好了。',
+'愿你交的稿一遍过，开的会提前散，下班时刚好赶上漂亮的晚霞。',
+'十七局长，新年好！愿你早日走马上任，第一件大事就定为给大家准点下班。',
+'愿你惦记的人都平安，常有机会围坐一桌。饭菜还冒着热气，大家已经笑成一团。',
+'愿明年有好多忍不住笑出声的瞬间，多到年底回想时，都挑不出最开心的一天。',
+'愿 Claude 认得你这位老朋友，每次打开都能接着上回聊，陪你把奇思妙想一一做出来。',
+'愿你守着红豆宝宝的笑，也有人把你的开心放在心上。年年都有两份快乐，刚好相伴。',
+'愿十二健健康康地长大。也愿小晓常有自己的好时光，安心睡个好觉，醒来就有好消息。',
+'愿余额和美貌一起涨，全家人都健健康康。过年拍全家福，你在镜头里笑得最甜。',
+'愿你想办的事一路绿灯，想见的人刚好有空，连临时起意的小计划都能尽兴而归。',
+'愿你和婷婷有好多好多年，一起散步、抢最后一口好吃的，老了还会牵着手笑到走不动。'
 ]
 const rows=[
 [169,[[1,220,157,-3]]],
@@ -138,7 +161,7 @@ el.className='tag'+([1,3,6,15,18,10,12].includes(id)?' red':'')
 el.style.cssText='left:'+x/4.4+'%;top:'+y/9.5+'%;width:'+w/4.4+'%;--r:'+r+'deg'
 let lines={11:'家人朋友平安健康，喜乐无虞。\n愿新年胜旧年',14:'希望红豆宝宝\n每一年都开心',16:'希望我暴富暴美，\n家人平安',18:'希望我和我的婷婷宝宝\n能一直身体健康，快快乐乐。'}
 el.innerHTML='<b>'+name+'</b><span>'+(lines[id]||msg)+'</span>'
-el.onclick=()=>{d.querySelector('b').textContent=name;d.querySelector('span').textContent=msg;d.showModal()}
+el.onclick=()=>{d.querySelector('b').textContent=name;d.querySelector('span').textContent=msg;d.querySelector('p').textContent=blessings[id-1];d.showModal()}
 stage.append(el)
 }
 d.onclick=e=>{if(e.target===d)d.close()}

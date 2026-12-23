@@ -45,6 +45,8 @@ article{touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
 .sky{top:3cqw;width:18cqw;height:14cqw;display:grid;align-content:center;justify-items:center;gap:.7cqw;text-shadow:0 1px 5px #022}
 #ask{left:2cqw}
 #help{right:2cqw}
+#music{right:2cqw;top:17.5cqw}
+#music[aria-pressed=true] em{background:#ffde95;color:#164136;text-shadow:none;box-shadow:0 0 12px #ffcf65}
 .sky em{font:normal 4cqw/5cqw Georgia;border:1px solid #edcd8c;border-radius:100%;width:5.5cqw;color:#ffdd92}
 #ask em{border:none;font-size:6cqw;text-shadow:0 0 9px gold;animation:shoot 5s infinite;position:relative}
 #ask em:before{content:'';position:absolute;left:55%;top:44%;width:14cqw;height:2px;transform-origin:left;transform:rotate(-25deg);background:linear-gradient(90deg,#ffdf88,transparent)}
@@ -65,7 +67,7 @@ dialog .close{position:absolute;right:5px;top:6px;color:#864739;background:none;
 <header><div>Merry Christmas</div><h1>圣诞心愿树</h1></header>
 <canvas id="branches"></canvas><canvas id="fx" width="880" height="1700"></canvas>
 <button class="sky" id="ask"><em>✦</em>许愿</button><button class="sky" id="help"><em>?</em>玩法</button>
-<button id="gifts" aria-label="拆盲盒"></button><div id="echo" role="status"></div></article></main>
+<button class="sky" id="music"></button><button id="gifts" aria-label="拆盲盒"></button><div id="echo" role="status"></div></article></main>
 <dialog><b></b><span></span><section><small>✦ 圣诞寄语 ✦</small><p></p></section><form method="dialog"><button>回到树下</button></form></dialog>
 <dialog id="wishbox" aria-label="流星许愿"><button class="close" aria-label="关闭">×</button><form id="send"><b>✦ 向流星许个愿 ✦</b><input required maxlength="60" aria-label="你的心愿" placeholder="愿新的一年……" autocomplete="off"><small>心愿只在你的屏幕上绽放，不会上传或保存。</small><button>放飞心愿</button></form></dialog>
 <dialog id="ticket" aria-label="祝福盲盒"><button class="close" aria-label="关闭">×</button><img alt="祝福券"><small>长按图片保存，或点击下方下载</small><a download="圣诞祝福券.png">保存图片</a><button id="again">再拆一个</button></dialog>
@@ -374,4 +376,68 @@ stage.onpointerup=e=>{
  }else lastTap=p
 }
 stage.addEventListener('click',e=>{if(e.target.closest('.sky,#gifts')){clearTimeout(pending);lastTap=null}},true)
+const music=$('#music')
+let ac,master,loop,started=false,muted=false
+try{muted=localStorage.getItem('tree.music')==='off'}catch{}
+function musicLabel(){
+ const on=started&&!muted
+ music.setAttribute('aria-pressed',String(on))
+ music.setAttribute('aria-label',on?'暂停圣诞音乐':'播放圣诞音乐')
+ music.innerHTML='<em>♫</em>'+(on?'暂停':muted?'播放':'音乐')
+}
+musicLabel()
+function musicBox(ctx){
+ const rate=24000,beat=60/106,bar=4*beat
+ const audio=ctx.createBuffer(1,Math.round(18*bar*rate),rate),data=audio.getChannelData(0)
+ function tone(at,midi,volume,decay){
+  const hz=440*2**((midi-69)/12),start=Math.round(at*rate)
+  for(let i=0;i<rate*decay*7&&i+start<data.length;i++){
+   const t=i/rate,x=t*hz*2*Math.PI,e=Math.exp(-t/decay)
+   data[start+i]+=volume*Math.min(1,t/.009)*e*(Math.sin(x)+.23*e*Math.sin(2.003*x)+.12*e*e*Math.sin(4.015*x))
+  }
+ }
+ const refrain=['EEE-','EEE-','EGCD','E---','FFFF','FEEE','EDDE','D-G-',
+ 'EEE-','EEE-','EGCD','E---','FFFF','FEEE','GGFD','C---']
+ const chords={C:[48,55,64,55],F:[41,48,57,60],G:[43,50,59,62],A:[45,52,60,64]}
+ const notes={C:72,D:74,E:76,F:77,G:79}
+ ;[60,64,67,71].forEach((n,i)=>tone(i*beat,n,.085,.5))
+ refrain.forEach((phrase,m)=>{
+  const chord=chords['CCCCFAGGCCCCFCGC'[m]]
+  for(let i=0;i<4;i++){
+   const at=(m+1)*bar+i*beat
+   if(phrase[i]!=='-')tone(at,notes[phrase[i]],.19,.39)
+   tone(at+.025,chord[i],i===0?.085:.053,.49)
+  }
+ })
+ tone(16*bar+beat,64,.08,.54);tone(16*bar+2*beat,67,.08,.54)
+ tone(16*bar+3*beat,84,.06,.57)
+ return audio
+}
+function playMusic(){
+ if(muted)return
+ try{
+  if(!ac){
+   ac=new (window.AudioContext||window.webkitAudioContext)()
+   master=ac.createGain();master.gain.value=.42;master.connect(ac.destination)
+   loop=ac.createBufferSource();loop.buffer=musicBox(ac);loop.loop=true
+   loop.connect(master);loop.start()
+  }
+  ac.resume().then(()=>{started=true;musicLabel()}).catch(()=>{started=false;musicLabel()})
+ }catch{music.textContent='音乐不可用'}
+}
+music.onclick=()=>{
+ muted=started&&!muted
+ if(muted)ac.suspend()
+ else playMusic()
+ try{localStorage.setItem('tree.music',muted?'off':'on')}catch{}
+ musicLabel()
+}
+document.addEventListener('click',e=>{
+ if(!started&&!muted&&!music.contains(e.target))playMusic()
+},true)
+document.addEventListener('visibilitychange',()=>{
+ if(!ac||muted)return
+ if(document.hidden)ac.suspend()
+ else playMusic()
+})
 </script></html>

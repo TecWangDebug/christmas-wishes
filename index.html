@@ -243,7 +243,7 @@ function bow(x,y,s){
 const seasonal={久久:'🔔',大门:'🎁',博哥:'🎅',鱼姐:'🐠',瓜哥:'🍈',大师:'⛄'}
 const people=wishes.map(([name,msg],id)=>({name,msg,id,note:blessings[id]}))
 for(let n=people.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[people[j],people[n]]=[people[n],people[j]]}
-const rings=[[3,64,217],[4,91,330],[5,119,444],[7,150,558],[8,179,677]]
+const rings=[[3,47,251],[4,84,357],[5,116,463],[7,148,570],[8,179,677]]
 const objects=[]
 let index=0
 for(const [row,[count,r,y]] of rings.entries()){
@@ -383,6 +383,14 @@ function renderTree(t){
   if(q<=0){o.el.hidden=true;o.el.style.display='none';continue}
   o.el.hidden=false;o.el.style.display='grid'
   const scale=(.82+.22*z)*(.94+.06*q),x=220+o.r*Math.sin(a),y=o.y+o.r*z*.115
+  if(o.row===0){
+   // Grow a short sprig from the crown across the moving cord.
+   const hook=y-58*scale
+   c.save();c.globalAlpha=q;c.translate(220,hook-15)
+   c.scale(x<220?-1:1,1);c.rotate(.3)
+   c.drawImage(textures[5],-4,-13,Math.abs(x-220)+27,32)
+   c.restore()
+  }
   o.el.style.translate=((x-39.6)/4.4)+'cqw '+((y-39.6*scale)/4.4)+'cqw'
   o.el.style.transformOrigin='50% 0'
   o.el.style.transform='scale('+scale+') rotate('+(reduced?0:Math.sin(t*.0016+o.a)*2)+'deg)'

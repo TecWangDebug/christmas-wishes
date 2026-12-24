@@ -140,7 +140,9 @@ const wishes=[
 ['🪷 婷婷','工作顺利，明年比今年更幸福，远离烦恼，做个快乐的人儿❤️'],
 ['🍓桃气泡泡🍑⁵分甜','好运常在～'],
 ['🩺Banana','祝你我一如既往'],
-['🤿大叔','天天开心']
+['🤿大叔','天天开心'],
+['🍒冰冰','平安顺遂'],
+['👾观棋','减30斤']
 ]
 const blessings=[
 '愿你读到这里时，正好有件小事让你笑。等到明年这时候，攒下的笑声够你回味好久好久。',
@@ -170,7 +172,9 @@ const blessings=[
 '愿你上班时事事顺手，下班后把烦恼留在门外。和喜欢的人散散步，聊着聊着就笑出声，明年这样的日子再多一点。',
 '愿你的日子像一杯桃气泡泡，甜度刚好五分，好运却有十分。每冒出一个小泡泡，就有一件好事发生！',
 '愿我们依旧有说不完的话，也有安静相伴的自在。哪怕隔了好久再见，一开口还是熟悉的笑声。',
-'愿你每天都有一件值得笑出声的小事，潜到水下能遇见漂亮的鱼，回到岸上有人听你讲今天的奇遇。'
+'愿你每天都有一件值得笑出声的小事，潜到水下能遇见漂亮的鱼，回到岸上有人听你讲今天的奇遇。',
+'愿你出门一路绿灯，回家一路平安。惦记的事一件件有了好消息，日子像一对樱桃，甜得成双。',
+'愿你像下棋一样，走好每一步。慢慢找到自己喜欢的运动，离目标越来越近，爬楼时也能轻松地哼着歌。'
 ]
 // Each slot specifies its center, available width and tilt.
 const stage=document.querySelector('article'),d=document.querySelector('dialog'),canvas=document.querySelector('canvas');let c=canvas.getContext('2d')
@@ -258,7 +262,7 @@ function bow(x,y,s){
 const seasonal={久久:'🔔',大门:'🎁',博哥:'🎅',鱼姐:'🐠',瓜哥:'sunflower-seed',大师:'⛄'}
 const people=wishes.map(([name,msg],id)=>({name,msg,id,note:blessings[id]}))
 for(let n=people.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[people[j],people[n]]=[people[n],people[j]]}
-const rings=[[3,47,251],[4,84,357],[6,117,463],[7,148,570],[8,179,677]]
+const rings=[[3,47,251],[5,84,357],[6,117,463],[7,148,570],[9,179,677]]
 const objects=[]
 let index=0
 for(const [row,[count,r,y]] of rings.entries()){
